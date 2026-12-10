@@ -1,7 +1,8 @@
 "use client";
 import { ROUTES } from "@/shared/config/routes";
-import NavBar from "@/shared/ui/nav-bar/NavBar";
-import { ILinkInfo } from "@/shared/ui/nav-bar/NavBar.props";
+import NavBar from "@/shared/components/nav-bar/NavBar";
+import { ILinkInfo } from "@/shared/components/nav-bar/NavBar.props";
+import Todo from "@/shared/components/todo/todo";
 
 export default function Home() {
 
@@ -22,9 +23,10 @@ export default function Home() {
   ] 
 
   return (
-    <main className="main mx-auto pt-5">
-      <h1>Home</h1>
-      <NavBar links={links}/>
-    </main>
+  <>
+    {/* <Todo/> */}
+      {/* <h1>Home</h1>
+      <NavBar links={links}/> */}
+    </>
   );
 }
