@@ -12,11 +12,13 @@ export type TSidebarContentType = "header" | "content" | "footer";
 export type WithLink = {
   hasLink: true;
   href: string;
+  isActive?: boolean
 };
 
 export type WithoutLink = {
   hasLink: false;
   href?: never;
+  isActive?: never
 };
 
 export type TSidebarMenuItem = (WithLink | WithoutLink) & {

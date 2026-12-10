@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import {
   Sidebar,
   SidebarContent,
@@ -15,32 +15,40 @@ import {
 import { cn } from "@/shared/lib/utils";
 import Link from "next/link";
 import { ISidebarMenu, TSidebarMenuItem } from "./app-sidebar-types";
+import { usePathname } from "next/navigation";
 
+function checkIsActive(path: string, item: TSidebarMenuItem): boolean {
+  if (!item.hasLink) return false;
+  if (item.href === "/") return path === "/";
+  return path === item.href || path.startsWith(`${item.href}/`);
+}
 
 export function AppSidebar({ groups, sidebarProps, triggerProps }: ISidebarMenu) {
   const headerGroups = groups.filter((g) => g.typeContent === "header");
   const contentGroups = groups.filter((g) => g.typeContent === "content");
   const footerGroups = groups.filter((g) => g.typeContent === "footer");
 
+  const path = usePathname();
+
   return (
     <Sidebar {...sidebarProps}>
-
-
-      { (
-        <SidebarHeader>
+      <SidebarHeader>
         <SidebarTrigger
-          {...triggerProps} 
+          {...triggerProps}
           className={cn("hover:bg-gray-50 text-white py-2 px-4 rounded", triggerProps?.className)}
         />
-          {headerGroups.length > 0 && headerGroups.map((group, idx) => (
-            <SidebarMenu key={group.title ?? `header-${idx}`} className={group.className}>
-              {group.items.map((item) => (
-                <SidebarItemNode key={item.title} item={item} />
-              ))}
-            </SidebarMenu>
-          ))}
-        </SidebarHeader>
-      )}
+        {headerGroups.map((group, idx) => (
+          <SidebarMenu key={group.title ?? `header-${idx}`} className={group.className}>
+            {group.items.map((item) => (
+              <SidebarItemNode
+                key={item.title}
+                item={item}
+                isActive={checkIsActive(path, item)}
+              />
+            ))}
+          </SidebarMenu>
+        ))}
+      </SidebarHeader>
 
       {contentGroups.length > 0 && (
         <SidebarContent>
@@ -50,7 +58,11 @@ export function AppSidebar({ groups, sidebarProps, triggerProps }: ISidebarMenu)
               <SidebarGroupContent>
                 <SidebarMenu>
                   {group.items.map((item) => (
-                    <SidebarItemNode key={item.title} item={item} />
+                    <SidebarItemNode
+                      key={item.title}
+                      item={item}
+                      isActive={checkIsActive(path, item)}
+                    />
                   ))}
                 </SidebarMenu>
               </SidebarGroupContent>
@@ -64,7 +76,11 @@ export function AppSidebar({ groups, sidebarProps, triggerProps }: ISidebarMenu)
           {footerGroups.map((group, idx) => (
             <SidebarMenu key={group.title ?? `footer-${idx}`} className={group.className}>
               {group.items.map((item) => (
-                <SidebarItemNode key={item.title} item={item} />
+                <SidebarItemNode
+                  key={item.title}
+                  item={item}
+                  isActive={checkIsActive(path, item)}
+                />
               ))}
             </SidebarMenu>
           ))}
@@ -74,7 +90,13 @@ export function AppSidebar({ groups, sidebarProps, triggerProps }: ISidebarMenu)
   );
 }
 
-function SidebarItemNode({ item }: { item: TSidebarMenuItem }) {
+function SidebarItemNode({
+  item,
+  isActive,
+}: {
+  item: TSidebarMenuItem;
+  isActive: boolean;
+}) {
   const content = item.isLarge ? (
     <>
       <div className="flex aspect-square size-8 items-center justify-center">
@@ -94,7 +116,12 @@ function SidebarItemNode({ item }: { item: TSidebarMenuItem }) {
   return (
     <SidebarMenuItem>
       {item.hasLink ? (
-        <SidebarMenuButton size={item.isLarge ? "lg" : "default"} tooltip={item.title} asChild>
+        <SidebarMenuButton
+          size={item.isLarge ? "lg" : "default"}
+          tooltip={item.title}
+          isActive={isActive}
+          asChild
+        >
           <Link href={item.href}>{content}</Link>
         </SidebarMenuButton>
       ) : (

@@ -1,3 +1,4 @@
+import { SidebarTrigger } from "@/shared/ui/sidebar";
 import AppNavigation, { IAppNavigationProps } from "../app-navigation/app-navigation";
 
 
@@ -23,6 +24,7 @@ export const NAVIGATION_CONFIG: IAppNavigationProps = {
 export default function Header() {
   return (
     <header className="flex h-14 w-full items-center border-b px-4">
+      <SidebarTrigger className="md:hidden"/>
       <AppNavigation {...NAVIGATION_CONFIG} />
     </header>
   )
