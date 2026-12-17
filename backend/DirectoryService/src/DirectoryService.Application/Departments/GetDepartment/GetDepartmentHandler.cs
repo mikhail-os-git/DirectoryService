@@ -40,7 +40,7 @@ public class GetDepartmentHandler : IQueryHandler<GetDepartmentResponse, GetDepa
         {
             Id = department.Id,
             ParentId = department.ParentId,
-            DepartmentName = department.DepartmentName.Value,
+            Name = department.DepartmentName.Value,
             Identifier = department.Identifier.Value,
             Path = department.Path.Value,
             Depth = department.Depth,

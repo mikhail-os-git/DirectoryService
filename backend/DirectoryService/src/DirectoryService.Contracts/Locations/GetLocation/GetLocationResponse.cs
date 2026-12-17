@@ -3,7 +3,7 @@
 public record GetLocationResponse
 {
     public Guid Id { get; init; }
-    public string LocationName { get; init; } = null!;
+    public string Name { get; init; } = null!;
     public string Address { get; init; } = null!;
     public string Timezone { get; init; } = null!;
     public bool IsActive { get; init; }

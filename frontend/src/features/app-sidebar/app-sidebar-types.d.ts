@@ -1,35 +1,34 @@
 import { Sidebar, SidebarTrigger } from "@/shared/ui/sidebar";
 
-
 export interface ISidebarMenu {
-  groups: ISidebarMenuGroup[];
-  sidebarProps?: SidebarProps;
-  triggerProps?: TriggerProps;
+    groups: ISidebarMenuGroup[];
+    sidebarProps?: SidebarProps;
+    triggerProps?: TriggerProps;
 }
 
 export type TSidebarContentType = "header" | "content" | "footer";
 
 export type WithLink = {
-  hasLink: true;
-  href: string;
+    hasLink: true;
+    href: string;
 };
 
 export type WithoutLink = {
-  hasLink: false;
-  href?: never;
+    hasLink: false;
+    href?: never;
 };
 
 export type TSidebarMenuItem = (WithLink | WithoutLink) & {
-  title: string;
-  icon?: React.ReactNode;
-  isLarge?: boolean;
+    title: string;
+    icon?: React.ReactNode;
+    isLarge?: boolean;
 };
 
 export interface ISidebarMenuGroup {
-  typeContent: TSidebarContentType;
-  title?: string;
-  items: TSidebarMenuItem[];
-  className?: string;
+    typeContent: TSidebarContentType;
+    title?: string;
+    items: TSidebarMenuItem[];
+    className?: string;
 }
 
 export type SidebarProps = React.ComponentProps<typeof Sidebar>;

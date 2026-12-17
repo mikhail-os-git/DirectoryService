@@ -3,7 +3,7 @@
 public record GetDepartmentResponse
 {
     public Guid Id { get; init; }
-    public string DepartmentName { get; init; } = null!;
+    public string Name { get; init; } = null!;
     public string Identifier { get; init; } = null!;
     public Guid? ParentId { get; init; }
     public string Path { get; init; } = null!;

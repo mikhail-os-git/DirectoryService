@@ -41,7 +41,7 @@ public class GetLocationHandler : IQueryHandler<GetLocationResponse, GetLocation
         return new GetLocationResponse
         {
             Id = location.Id,
-            LocationName = location.LocationName.Value,
+            Name = location.LocationName.Value,
             Address = location.Address.ToString(),
             Timezone = location.Timezone.Value,
             CreatedAt = location.CreatedAt,

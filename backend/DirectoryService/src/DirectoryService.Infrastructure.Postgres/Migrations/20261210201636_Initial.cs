@@ -158,6 +158,13 @@ namespace DirectoryService.Infrastructure.Migrations
                 .Annotation("Npgsql:IndexMethod", "gist");
 
             migrationBuilder.CreateIndex(
+                name: "ix_department_name_trgm",
+                table: "departments",
+                column: "name")
+                .Annotation("Npgsql:IndexMethod", "gin")
+                .Annotation("Npgsql:IndexOperators", new[] { "gin_trgm_ops" });
+
+            migrationBuilder.CreateIndex(
                 name: "IX_departments_identifier",
                 table: "departments",
                 column: "identifier",
@@ -167,13 +174,6 @@ namespace DirectoryService.Infrastructure.Migrations
                 name: "IX_departments_parent_id",
                 table: "departments",
                 column: "parent_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ux_department_name_trgm",
-                table: "departments",
-                column: "name")
-                .Annotation("Npgsql:IndexMethod", "gin")
-                .Annotation("Npgsql:IndexOperators", new[] { "gin_trgm_ops" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_location_name_trgm",

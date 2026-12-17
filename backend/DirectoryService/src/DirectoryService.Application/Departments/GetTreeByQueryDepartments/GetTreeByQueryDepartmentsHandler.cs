@@ -40,7 +40,7 @@ public class
             select new GetTreeDepartmentsItem
             {
                 Id = d.Id,
-                DepartmentName = d.DepartmentName,
+                Name = d.DepartmentName,
                 Path = d.Path,
                 Identifier = d.Identifier,
                 Depth = d.Depth,

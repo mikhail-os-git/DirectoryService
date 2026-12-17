@@ -27,7 +27,7 @@ public class TopLocationsHandler: IQueryHandler<TopLocationResponse, IQuery>
             select new TopLocationItem
             {
                 Id = l.Id,
-                LocationName = l.LocationName.Value,
+                Name = l.LocationName.Value,
                 Address = l.Address.ToString(),
                 DepartmentCount = g.Count
             };
