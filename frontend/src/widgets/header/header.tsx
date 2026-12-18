@@ -1,4 +1,6 @@
-import AppNavigation, { IAppNavigationProps } from "@/features/app-navigation/app-navigation";
+import AppNavigation, {
+    IAppNavigationProps,
+} from "@/shared/components/app/app-navigation/app-navigation";
 import { SidebarTrigger } from "@/shared/ui/sidebar";
 
 export const NAVIGATION_CONFIG: IAppNavigationProps = {

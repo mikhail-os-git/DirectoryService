@@ -1,6 +1,6 @@
 "use client";
 
-import Todo from "@/features/todo/todo";
+import Todo from "@/widgets/todo/todo";
 
 export default function Page() {
     return <Todo />;

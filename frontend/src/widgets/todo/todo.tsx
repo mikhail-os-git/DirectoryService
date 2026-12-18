@@ -1,6 +1,6 @@
 import TasksList from "@/shared/components/tasks-list/tasks-list";
 import TextForm from "@/shared/components/text-form/text-form";
-import useTodos from "@/shared/lib/hooks/use-todos";
+import useTodos from "@/features/todos/model/use-todos";
 
 export default function Todo() {
     const { tasks, addItem, removeItem, toggleItem } = useTodos();

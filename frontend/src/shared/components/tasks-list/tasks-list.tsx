@@ -1,6 +1,6 @@
 "use client";
 
-import { ITaskItem } from "@/shared/lib/hooks/use-todos";
+import { ITaskItem } from "@/features/todos/model/use-todos";
 import React from "react";
 import TaskItem, { EmptyTaskItem } from "../task-item/task-item";
 

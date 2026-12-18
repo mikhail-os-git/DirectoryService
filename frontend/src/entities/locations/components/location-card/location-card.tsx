@@ -23,8 +23,8 @@ export function LocationCard({ location, now, onClick, ...props }: LocationCardP
     // const offset = nowDate ? formatTimezoneOffset(location.timezone, nowDate) : null;
 
     return (
-        <article aria-label={location.name}>
-            <li {...props}>
+        <li {...props}>
+            <article aria-label={location.name}>
                 <Card
                     onClick={onClick}
                     role="link"
@@ -87,7 +87,7 @@ export function LocationCard({ location, now, onClick, ...props }: LocationCardP
                         </div>
                     </div>
                 </Card>
-            </li>
-        </article>
+            </article>
+        </li>
     );
 }

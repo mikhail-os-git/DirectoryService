@@ -1,9 +1,10 @@
 import axios from "axios";
 import { ApiError } from "../errors/api-error";
 import { ServerFailureType } from "../types/error";
+import { env } from "@/shared/config/env";
 
 export const apiClient = axios.create({
-    baseURL: "http://localhost:5085/api",
+    baseURL: env.apiUrl,
     headers: { "Content-Type": "application/json" },
 });
 apiClient.interceptors.response.use(

@@ -1,4 +1,4 @@
-import { LocationsDirectory } from "@/entities/locations/ui/locations-directory";
+import { LocationsDirectory } from "@/widgets/locations-directory/locations-directory";
 
 export default function LocationsPage() {
     return (

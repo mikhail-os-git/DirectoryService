@@ -1,6 +1,6 @@
 "use client";
 
-import { ITaskItem } from "@/shared/lib/hooks/use-todos";
+import { ITaskItem } from "@/features/todos/model/use-todos";
 import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { Trash2 } from "lucide-react";
