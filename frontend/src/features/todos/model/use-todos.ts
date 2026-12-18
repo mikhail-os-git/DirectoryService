@@ -33,14 +33,7 @@ export default function useTodos() {
     };
 
     const toggleItem = (id: string) => {
-        setTasks([
-            ...tasks.map((item) => {
-                if (item.id == id) {
-                    item.done = !item.done;
-                }
-                return item;
-            }),
-        ]);
+        setTasks([...tasks.map((item) => (item.id === id ? { ...item, done: !item.done } : item))]);
     };
 
     return { tasks, addItem, removeItem, toggleItem };
