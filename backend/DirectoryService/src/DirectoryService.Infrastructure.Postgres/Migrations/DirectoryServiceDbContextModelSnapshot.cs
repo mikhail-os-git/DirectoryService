@@ -17,7 +17,7 @@ namespace DirectoryService.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.4")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "ltree");
@@ -311,38 +311,34 @@ namespace DirectoryService.Infrastructure.Migrations
                 {
                     b.OwnsOne("DirectoryService.Domain.ValueObjects.Address", "Address", b1 =>
                         {
-                            b1.Property<Guid>("LocationId")
-                                .HasColumnType("uuid");
+                            b1.Property<Guid>("LocationId");
 
                             b1.Property<string>("City")
                                 .IsRequired()
-                                .HasColumnType("text")
-                                .HasAnnotation("Relational:JsonPropertyName", "city");
+                                .HasJsonPropertyName("city");
 
                             b1.Property<string>("Country")
                                 .IsRequired()
-                                .HasColumnType("text")
-                                .HasAnnotation("Relational:JsonPropertyName", "country");
+                                .HasJsonPropertyName("country");
 
                             b1.Property<string>("HouseNumber")
                                 .IsRequired()
-                                .HasColumnType("text")
-                                .HasAnnotation("Relational:JsonPropertyName", "house_number");
+                                .HasJsonPropertyName("house_number");
 
                             b1.Property<int>("PostalCode")
-                                .HasColumnType("integer")
-                                .HasAnnotation("Relational:JsonPropertyName", "postal_code");
+                                .HasJsonPropertyName("postal_code");
 
                             b1.Property<string>("Street")
                                 .IsRequired()
-                                .HasColumnType("text")
-                                .HasAnnotation("Relational:JsonPropertyName", "street");
+                                .HasJsonPropertyName("street");
 
                             b1.HasKey("LocationId");
 
                             b1.ToTable("locations");
 
-                            b1.ToJson("address");
+                            b1
+                                .ToJson("address")
+                                .HasColumnType("jsonb");
 
                             b1.WithOwner()
                                 .HasForeignKey("LocationId");

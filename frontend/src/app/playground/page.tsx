@@ -1,8 +1,7 @@
-'use client';
+"use client";
 
-import Todo from "@/shared/components/todo/todo";
-
+import Todo from "@/widgets/todo/todo";
 
 export default function Page() {
-  return (<Todo/>)
+    return <Todo />;
 }

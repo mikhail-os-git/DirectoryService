@@ -13,13 +13,19 @@ public static class WebDependencyInjection
             .AddSerilogLogging(configuration, "DirectoryService")
             .AddWebApi()
             .AddInfrastructurePostgres(configuration)
-            .AddSeeder(); 
+            .AddSeeder()
+            .AddCors(); 
 
     }
     
     public static WebApplication Configure(this WebApplication app)
     {
         app.UseWebApi("DirectoryService");
+        app.UseCors(builder => builder
+            .WithOrigins("http://localhost:3000")
+            .AllowAnyMethod()
+            .AllowAnyHeader()
+            .AllowCredentials());
         return app;
     }
 

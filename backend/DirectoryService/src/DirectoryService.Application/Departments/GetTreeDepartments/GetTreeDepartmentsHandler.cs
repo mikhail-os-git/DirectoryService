@@ -27,7 +27,7 @@ public class GetTreeDepartmentsHandler : IQueryHandler<PagedResult<GetTreeDepart
             select new GetTreeDepartmentsItem
             {
                 Id = d.Id,
-                DepartmentName = d.DepartmentName,
+                Name = d.DepartmentName,
                 Identifier = d.Identifier,
                 Path = d.Path,
                 Depth = d.Depth,

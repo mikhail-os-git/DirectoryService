@@ -54,7 +54,7 @@ public class GetAllDepartmentsHandler : IQueryHandler<PagedResult<GetAllDepartme
         
         var items = await departments.Select(d => new GetAllDepartmentsItem
             {
-                Id = d.Id, DepartmentName = d.DepartmentName.Value, Path = d.Path.Value, CreatedAt = d.CreatedAt,
+                Id = d.Id, Name = d.DepartmentName.Value, Path = d.Path.Value, CreatedAt = d.CreatedAt,
             })
             .Skip((query.Request.PageSettings.Page - 1) * query.Request.PageSettings.PageSize)
             .Take(query.Request.PageSettings.PageSize)
