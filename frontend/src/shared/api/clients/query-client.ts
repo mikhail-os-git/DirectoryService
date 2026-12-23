@@ -1,18 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
-import { ApiError } from "../errors/api-error";
 import axios from "axios";
-export const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            staleTime: 30 * 1000,
-            retry: (failureCount, error) => {
-                if (axios.isCancel(error)) return false;
-                if (!isRetryableError(error)) return false;
-                return failureCount < 3;
-            },
-        },
-    },
-});
+import { ApiError } from "../errors/api-error";
 
 export function isRetryableError(error: unknown): boolean {
     if (!(error instanceof ApiError)) return true;
@@ -26,5 +14,16 @@ export function isRetryableError(error: unknown): boolean {
 }
 
 export function createQueryClient() {
-    return queryClient;
+    return new QueryClient({
+        defaultOptions: {
+            queries: {
+                staleTime: 30 * 1000,
+                retry: (failureCount, error) => {
+                    if (axios.isCancel(error)) return false;
+                    if (!isRetryableError(error)) return false;
+                    return failureCount < 3;
+                },
+            },
+        },
+    });
 }

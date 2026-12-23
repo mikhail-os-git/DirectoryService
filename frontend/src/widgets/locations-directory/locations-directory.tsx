@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { MapPinOff } from "lucide-react";
 
 import { LocationsFilters } from "@/entities/locations/components/locations-filters/locations-filters";
@@ -16,7 +16,7 @@ import { AppEmptyState } from "@/shared/components/app/app-empty-state/app-empty
 import { AppErrorState } from "@/shared/components/app/app-error-state/app-error-state";
 import AppPagination from "@/shared/components/app/app-pagination/app-pagination";
 import { ROUTES } from "@/shared/config/routes";
-import { queryKeys } from "@/shared/config/query.keys";
+import { QUERY_KEYS } from "@/shared/config/query.keys";
 import { DEFAULT_PAGE_SIZE } from "@/shared/config/pagination";
 import { SortBy, SortDir } from "@/shared/api/types/sorting";
 
@@ -38,7 +38,7 @@ export function LocationsDirectory() {
     const deferredFilter = useDeferredValue(filter);
 
     const { data, error, isLoading, isFetching } = useQuery({
-        queryKey: [queryKeys.locations.all, { search, sortBy, sortDir, page }],
+        queryKey: QUERY_KEYS.locations.list({ search, sortBy, sortDir, page }),
         queryFn: async ({ signal }) => {
             const response = await locationsApi.getLocations(
                 { search, sortBy, sortDir, pageSettings: { page, pageSize: DEFAULT_PAGE_SIZE } },

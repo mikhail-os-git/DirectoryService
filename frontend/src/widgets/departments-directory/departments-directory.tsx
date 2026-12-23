@@ -9,7 +9,7 @@ import AppLoader from "@/shared/components/app/app-loader/app-loader";
 import AppPagination from "@/shared/components/app/app-pagination/app-pagination";
 import { SearchForm } from "@/shared/components/search-form/search-form";
 import { DEFAULT_PAGE_SIZE } from "@/shared/config/pagination";
-import { queryKeys } from "@/shared/config/query.keys";
+import { QUERY_KEYS } from "@/shared/config/query.keys";
 import { ROUTES } from "@/shared/config/routes";
 import { useQuery } from "@tanstack/react-query";
 import { EyeOff } from "lucide-react";
@@ -27,7 +27,7 @@ export function DepartmentsDirectory() {
     const [page, setPage] = useState(1);
 
     const { data, error, isLoading, isFetching } = useQuery({
-        queryKey: [queryKeys.departments.all, { search, sortBy, sortDir, page }],
+        queryKey: QUERY_KEYS.departments.list({ search, sortBy, sortDir, page }),
         queryFn: async ({ signal }) => {
             const response = await departmentsApi.getDepartments(
                 { search, sortBy, sortDir, pageSettings: { page, pageSize: DEFAULT_PAGE_SIZE } },
