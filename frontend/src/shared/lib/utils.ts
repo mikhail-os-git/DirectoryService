@@ -20,3 +20,13 @@ export function getLocalTime(timeZone: string): string {
         return "unknown timezone.";
     }
 }
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+});
+
+export function formatDate(value: string) {
+    return dateFormatter.format(new Date(value));
+}

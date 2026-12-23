@@ -3,7 +3,7 @@ export default interface ILocation {
     name: string;
     address: string;
     timezone: string;
-    isActive: boolean;
-    createdAt: string;
-    departmentCount: number;
+    isActive: string;
+    createdAt: Date;
+    updatedAt: Date;
 }
