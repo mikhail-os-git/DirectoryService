@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/shared/lib/utils";
 import Header from "@/widgets/header/header";
 import MainSidebar from "@/widgets/main-sidebar/main-sidebar";
+import { Providers } from "./providers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -24,10 +25,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={cn("h-full antialiased font-sans dark", inter.variable, geistMono.variable)}
         >
             <body className="min-h-full flex flex-col">
-                <MainSidebar>
-                    <Header />
-                    <main className="mx-auto w-full max-w-5xl p-4">{children}</main>
-                </MainSidebar>
+                <Providers>
+                    <MainSidebar>
+                        <Header />
+                        <main className="mx-auto w-full max-w-5xl p-4">{children}</main>
+                    </MainSidebar>
+                </Providers>
             </body>
         </html>
     );

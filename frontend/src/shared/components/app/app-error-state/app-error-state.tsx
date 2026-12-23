@@ -1,39 +1,58 @@
 import { Button } from "@/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
 import { RotateCw, TriangleAlert } from "lucide-react";
 
-interface IAppErrorStateProps {
+interface AppErrorStateProps {
     title: string;
-    defaultMessage?: string;
     message?: string;
-    onRetry: () => void;
+    onRetry?: () => void;
+    onReset?: () => void;
     isRetrying?: boolean;
+    className?: string;
 }
 
 export function AppErrorState({
     title,
-    defaultMessage = "The server did not respond. Please check your connection and the form again.",
-    message,
+    message = "The server did not respond. Please check your connection and try again.",
     onRetry,
+    onReset,
     isRetrying = false,
-}: IAppErrorStateProps) {
+    className,
+}: AppErrorStateProps) {
     return (
         <div
             role="alert"
-            className="flex flex-col items-center justify-center gap-4 rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-16 text-center"
+            className={cn(
+                "flex flex-col items-center justify-center gap-5 rounded-xl border bg-card px-6 py-16 text-center",
+                className,
+            )}
         >
-            <div className="flex size-10 items-center justify-center rounded-lg border border-destructive/30 bg-card">
-                <TriangleAlert className="size-5 text-destructive" aria-hidden />
+            <div className="flex size-12 items-center justify-center rounded-full bg-destructive/10">
+                <TriangleAlert className="size-6 text-destructive" aria-hidden />
             </div>
-            <div className="flex flex-col gap-1">
-                <h2 className="text-sm font-medium text-foreground">{title}</h2>
-                <p className="max-w-sm text-sm leading-relaxed text-muted-foreground text-pretty">
-                    {message ?? defaultMessage}
+
+            <div className="flex flex-col gap-1.5">
+                <h2 className="text-base font-semibold text-foreground">{title}</h2>
+                <p className="max-w-sm text-sm leading-relaxed text-pretty text-muted-foreground">
+                    {message}
                 </p>
             </div>
-            <Button variant="outline" size="sm" onClick={onRetry} disabled={isRetrying}>
-                <RotateCw className={isRetrying ? "animate-spin" : undefined} aria-hidden />
-                {isRetrying ? "Retrying…" : "Retry"}
-            </Button>
+
+            {(onRetry || onReset) && (
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                    {onRetry && (
+                        <Button size="sm" onClick={onRetry} disabled={isRetrying}>
+                            <RotateCw className={cn(isRetrying && "animate-spin")} aria-hidden />
+                            {isRetrying ? "Retrying…" : "Retry"}
+                        </Button>
+                    )}
+                    {onReset && (
+                        <Button variant="ghost" size="sm" onClick={onReset} disabled={isRetrying}>
+                            Reset filters
+                        </Button>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

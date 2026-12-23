@@ -2,10 +2,12 @@ import axios from "axios";
 import { ApiError } from "../errors/api-error";
 import { ServerFailureType } from "../types/error";
 import { env } from "@/shared/config/env";
+import qs from "qs";
 
 export const apiClient = axios.create({
     baseURL: env.apiUrl,
     headers: { "Content-Type": "application/json" },
+    paramsSerializer: (params) => qs.stringify(params, { allowDots: true }),
 });
 apiClient.interceptors.response.use(
     (response) => response,

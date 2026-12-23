@@ -5,5 +5,5 @@ export default interface ILocation {
     timezone: string;
     isActive: boolean;
     createdAt: string;
-    departmentCount: number;
+    updatedAt: string;
 }
