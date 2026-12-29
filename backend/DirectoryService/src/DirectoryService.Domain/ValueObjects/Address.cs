@@ -74,7 +74,7 @@ public record Address
         {
             if (!Regex.IsMatch(postalCode, @"^[0-9]{3,10}$"))
             {
-                fields.Add("House Number");
+                fields.Add("Postal Code");
                 invalidPostalCode = true;
                 
             }

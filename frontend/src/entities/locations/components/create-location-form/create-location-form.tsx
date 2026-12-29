@@ -180,7 +180,8 @@ export function CreateLocationForm({
                                 <FieldLabel htmlFor="location-postal-code">Postal code</FieldLabel>
                                 <Input
                                     id="location-postal-code"
-                                    type="number"
+                                    type="text"
+                                    inputMode="numeric"
                                     placeholder="125009"
                                     {...register("address.postalCode", { required: true })}
                                 />
