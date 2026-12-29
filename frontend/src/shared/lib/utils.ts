@@ -30,3 +30,14 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 export function formatDate(value: string) {
     return dateFormatter.format(new Date(value));
 }
+
+export function isValidTimeZone(tz: string): boolean {
+    if (!tz || typeof tz !== "string") return false;
+
+    try {
+        Intl.DateTimeFormat(undefined, { timeZone: tz });
+        return true;
+    } catch (e) {
+        return false;
+    }
+}

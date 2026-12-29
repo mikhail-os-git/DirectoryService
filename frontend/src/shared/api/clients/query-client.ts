@@ -1,4 +1,4 @@
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, UseQueryOptions } from "@tanstack/react-query";
 import axios from "axios";
 import { ApiError } from "../errors/api-error";
 

@@ -84,6 +84,15 @@ public record Address
         return new Address(country, city, street, houseNumber, postalCode);
     }
 
+   public static Result<Address, Failure> Create(string country, string city, string street, string houseNumber,
+        string postalCode)
+    {
+        if(!int.TryParse(postalCode, out int pc))
+            return Failure.Validation($"postal code '{postalCode}' is not a number.");
+        
+        return Create(country, city, street, houseNumber, pc);
+    }
+
     public override string ToString()
     {
         return Serialize(this);
