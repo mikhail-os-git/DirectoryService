@@ -40,7 +40,7 @@ public class GetLocationsHandler: IQueryHandler<PagedResult<GetLocationsResponse
 
         var orders = new Dictionary<string, string?>
         {
-            ["name"] = "l.name", ["createdAt"] = "l.created_at", ["departmentCount"] = " dl.department_count"
+            ["name"] = "l.name", ["createdAt"] = "l.created_at", ["departmentCount"] = " department_count"
         };
         
         var parameters = new DynamicParameters();
@@ -48,7 +48,7 @@ public class GetLocationsHandler: IQueryHandler<PagedResult<GetLocationsResponse
         parameters.Add("offset", (query.Request.PageSettings.Page - 1) * query.Request.PageSettings.PageSize, DbType.Int32);
         parameters.Add("page_size", query.Request.PageSettings.PageSize, DbType.Int32);
         
-        string where = "dl.department_count >= @dep_count";
+        string where = "coalesce(dl.department_count, 0) >= @dep_count";
         if (!string.IsNullOrWhiteSpace(query.Request.Search))
         {
             where += " and l.name ilike '%' || @search || '%'";
@@ -61,8 +61,8 @@ public class GetLocationsHandler: IQueryHandler<PagedResult<GetLocationsResponse
                      from department_location
                      group by location_id
                    )
-                   select l.id, l.name, l.created_at, dl.department_count, l.address, count(*) over() as total_count from locations as l
-                   join dep_loc as dl on l.id = dl.location_id
+                   select l.id, l.name, l.created_at, coalesce(dl.department_count, 0) as department_count, l.address, count(*) over() as total_count from locations as l
+                   left join dep_loc as dl on l.id = dl.location_id
                    where {where}
                    order by {orders[query.Request.SortBy]} {query.Request.SortDir}
                    limit @page_size offset @offset
@@ -114,7 +114,7 @@ public class AddressJsonRaw
     public string Country { get; set; } = null!;
 
     [JsonPropertyName("postal_code")]
-    public int PostalCode { get; set; }
+    public string PostalCode { get; set; } = null!;
 
     [JsonPropertyName("house_number")]
     public string HouseNumber { get; set; } = null!;

@@ -2,16 +2,14 @@
 import { departmentsApi } from "@/entities/departments/api/departments-api";
 import { DepartmentsHeader } from "@/entities/departments/components/departments-header/departments-header";
 import { DepartmentsList } from "@/entities/departments/components/departments-list/departments-list";
+import { useDepartments } from "@/entities/departments/hooks/use-departments";
 import { SortBy, SortDir } from "@/shared/api/types/sorting";
 import { AppEmptyState } from "@/shared/components/app/app-empty-state/app-empty-state";
 import { AppErrorState } from "@/shared/components/app/app-error-state/app-error-state";
 import AppLoader from "@/shared/components/app/app-loader/app-loader";
 import AppPagination from "@/shared/components/app/app-pagination/app-pagination";
 import { SearchForm } from "@/shared/components/search-form/search-form";
-import { DEFAULT_PAGE_SIZE } from "@/shared/config/pagination";
-import { QUERY_KEYS } from "@/shared/config/query.keys";
 import { ROUTES } from "@/shared/config/routes";
-import { useQuery } from "@tanstack/react-query";
 import { EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -26,20 +24,12 @@ export function DepartmentsDirectory() {
     const [sortDir, setSortDir] = useState<SortDir>("asc");
     const [page, setPage] = useState(1);
 
-    const { data, error, isLoading, isFetching } = useQuery({
-        queryKey: QUERY_KEYS.departments.list({ search, sortBy, sortDir, page }),
-        queryFn: async ({ signal }) => {
-            const response = await departmentsApi.getDepartments(
-                { search, sortBy, sortDir, pageSettings: { page, pageSize: DEFAULT_PAGE_SIZE } },
-                signal,
-            );
-            return response?.result;
-        },
+    const { items, totalCount, totalPages, error, isLoading } = useDepartments({
+        search,
+        sortBy,
+        sortDir,
+        page,
     });
-
-    const items = data?.items ?? [];
-    const totalCount = data?.totalCount ?? 0;
-    const totalPages = Math.ceil(totalCount / DEFAULT_PAGE_SIZE);
 
     function reset() {
         setSearch("");
@@ -98,7 +88,6 @@ export function DepartmentsDirectory() {
                     <AppErrorState
                         title="Failed to load departments"
                         message={error.message}
-                        isRetrying={isFetching}
                         onReset={reset}
                     />
                 ) : items.length > 0 ? (

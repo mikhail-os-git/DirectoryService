@@ -11,7 +11,7 @@ public record Address
     public string City { get; } = null!;
     public string Street { get; } = null!;
     public string HouseNumber { get; } = null!;
-    public int PostalCode { get; }
+    public string PostalCode { get; } = null!;
 
     private const char MAIN_SEPARATOR = ',';
     private const char SECOND_SEPARATOR = ':'; 
@@ -21,7 +21,7 @@ public record Address
     {
     }
     
-    private Address(string country, string city, string street, string houseNumber, int postalCode)
+    private Address(string country, string city, string street, string houseNumber, string postalCode)
     {
         Country = country;
         City = city;
@@ -31,7 +31,7 @@ public record Address
     }
 
     public static Result<Address, Failure> Create(string country, string city, string street, string houseNumber,
-        int postalCode)
+        string postalCode)
     {
         string houseNumberRegex = @"^[A-Za-z0-9\u0400-\u04FF/\-\.]+$";
         bool notEmptyInvalidHouseNumber = false;
@@ -66,10 +66,18 @@ public record Address
             }
         }
 
-        if (postalCode < 0)
+        if (StringValidator.IsEmpty(postalCode))
         {
-            invalidPostalCode = true;
-            fields.Add("Postal Code");
+            fields.Add("Postal Code");            
+        }
+        else
+        {
+            if (!Regex.IsMatch(postalCode, @"^[0-9]{3,10}$"))
+            {
+                fields.Add("Postal Code");
+                invalidPostalCode = true;
+                
+            }
         }
 
         if (fields.Count > 0)
@@ -122,17 +130,12 @@ public record Address
             addressDictionary.Add(key, splited[1].Trim());
         }
 
-        if (!int.TryParse(addressDictionary[nameof(PostalCode)], out int postalCode))
-        {
-            throw new ArgumentException($"Unknown FailureType value: '{addressDictionary[nameof(PostalCode)]}' - {addressDictionary[nameof(PostalCode)]}");
-        }
-
         Address address = new(
             addressDictionary[nameof(Country)],
             addressDictionary[nameof(City)],
             addressDictionary[nameof(Street)],
             addressDictionary[nameof(HouseNumber)],
-            postalCode);
+            addressDictionary[nameof(PostalCode)]);
 
         return address;
     }
@@ -148,7 +151,7 @@ public record Address
     /// <param name="houseNumber">Номер дома, прочитанный из источника данных.</param>
     /// <param name="postalCode">Почтовый индекс, прочитанный из источника данных.</param>
     /// <returns>Экземпляр <see cref="Address"/>.</returns>
-    public static Address Convert(string country, string city, string street, string houseNumber, int postalCode) =>
+    public static Address Convert(string country, string city, string street, string houseNumber, string postalCode) =>
         new(country, city, street, houseNumber, postalCode);
 
     public static implicit operator string(Address address) => address.ToString();

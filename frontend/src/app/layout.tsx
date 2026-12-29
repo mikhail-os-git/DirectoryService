@@ -5,6 +5,7 @@ import { cn } from "@/shared/lib/utils";
 import Header from "@/widgets/header/header";
 import MainSidebar from "@/widgets/main-sidebar/main-sidebar";
 import { Providers } from "./providers";
+import { Toaster } from "@/shared/ui/sonner";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={cn("h-full antialiased font-sans dark", inter.variable, geistMono.variable)}
         >
             <body className="min-h-full flex flex-col">
+                <Toaster position="top-center" duration={3000} richColors />
                 <Providers>
                     <MainSidebar>
                         <Header />

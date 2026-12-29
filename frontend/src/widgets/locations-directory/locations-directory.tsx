@@ -1,65 +1,36 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
 import { MapPinOff } from "lucide-react";
-
-import { LocationsFilters } from "@/entities/locations/components/locations-filters/locations-filters";
 import { LocationsHeader } from "@/entities/locations/components/locations-header/locations-header";
 import LocationsList from "@/entities/locations/components/locations-list/locations-list";
-import { locationsApi } from "@/entities/locations/api/locations-api";
-import { AppPopover } from "@/shared/components/app/app-popover/app-popover";
 import { SearchForm } from "@/shared/components/search-form/search-form";
 import AppLoader from "@/shared/components/app/app-loader/app-loader";
 import { AppEmptyState } from "@/shared/components/app/app-empty-state/app-empty-state";
 import { AppErrorState } from "@/shared/components/app/app-error-state/app-error-state";
 import AppPagination from "@/shared/components/app/app-pagination/app-pagination";
 import { ROUTES } from "@/shared/config/routes";
-import { QUERY_KEYS } from "@/shared/config/query.keys";
-import { DEFAULT_PAGE_SIZE } from "@/shared/config/pagination";
-import { SortBy, SortDir } from "@/shared/api/types/sorting";
-
-type LocationsSortBy = Exclude<SortBy, "updatedAt"> | "departmentCount";
-
-function normalize(value: string) {
-    return value.toLocaleLowerCase("ru").replace(/ё/g, "е").trim();
-}
+import { SortDir } from "@/shared/api/types/sorting";
+import { LocationsSortBy, useLocationsList } from "@/entities/locations/hooks/use-locations-list";
 
 export function LocationsDirectory() {
     const router = useRouter();
 
     const [formKey, setFormKey] = useState(0);
-    const [filter, setFilter] = useState("");
     const [search, setSearch] = useState("");
     const [sortBy, setSortBy] = useState<LocationsSortBy>("name");
     const [sortDir, setSortDir] = useState<SortDir>("asc");
     const [page, setPage] = useState(1);
-    const deferredFilter = useDeferredValue(filter);
 
-    const { data, error, isLoading, isFetching } = useQuery({
-        queryKey: QUERY_KEYS.locations.list({ search, sortBy, sortDir, page }),
-        queryFn: async ({ signal }) => {
-            const response = await locationsApi.getLocations(
-                { search, sortBy, sortDir, pageSettings: { page, pageSize: DEFAULT_PAGE_SIZE } },
-                signal,
-            );
-            return response?.result;
-        },
+    const { items, totalCount, totalPages, error, isLoading } = useLocationsList({
+        search,
+        sortBy,
+        sortDir,
+        page,
     });
 
-    const items = data?.items ?? [];
-    const totalCount = data?.totalCount ?? 0;
-    const totalPages = Math.ceil(totalCount / DEFAULT_PAGE_SIZE);
-
-    const filtered = useMemo(() => {
-        const needle = normalize(deferredFilter);
-        if (!needle) return items;
-        return items.filter((l) => normalize(l.name).includes(needle));
-    }, [items, deferredFilter]);
-
     function reset() {
-        setFilter("");
         setSearch("");
         setSortBy("name");
         setSortDir("asc");
@@ -109,9 +80,6 @@ export function LocationsDirectory() {
                             setPage(1);
                         }}
                     />
-                    <AppPopover label="Filter">
-                        <LocationsFilters query={filter} onQueryChange={setFilter} />
-                    </AppPopover>
                 </div>
 
                 {isLoading ? (
@@ -120,12 +88,11 @@ export function LocationsDirectory() {
                     <AppErrorState
                         title="Failed to load locations"
                         message={error.message}
-                        isRetrying={isFetching}
                         onReset={reset}
                     />
-                ) : filtered.length > 0 ? (
+                ) : items.length > 0 ? (
                     <LocationsList
-                        locations={filtered}
+                        locations={items}
                         onLocationOpen={(id) => router.push(ROUTES.location(id))}
                     />
                 ) : (

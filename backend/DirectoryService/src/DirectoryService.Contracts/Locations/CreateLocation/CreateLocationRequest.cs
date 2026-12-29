@@ -2,4 +2,4 @@
 
 public record CreateLocationRequest(string Name, string Timezone, AddressRequest Address);
 
-public record AddressRequest(string Country, string City, string Street, string HouseNumber, int PostalCode);
+public record AddressRequest(string Country, string City, string Street, string HouseNumber, string PostalCode);

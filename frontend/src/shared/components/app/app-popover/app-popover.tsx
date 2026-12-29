@@ -1,18 +1,19 @@
 import { Button } from "@/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
-import { Filter } from "lucide-react";
+import { ReactNode } from "react";
 
 export type AppPopoverProps = {
+    icon?: ReactNode;
     label: string;
-    children: React.ReactNode;
+    children: ReactNode;
 };
 
-export function AppPopover({ label, children }: AppPopoverProps) {
+export function AppPopover({ label, icon, children }: AppPopoverProps) {
     return (
         <Popover>
             <PopoverTrigger asChild>
                 <Button variant="outline">
-                    <Filter aria-hidden />
+                    {icon}
                     {label}
                 </Button>
             </PopoverTrigger>
