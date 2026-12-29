@@ -17,12 +17,6 @@ interface AppDialogProps extends ComponentProps<typeof Dialog> {
     trigger?: ReactNode;
 }
 
-interface AppDialogProps {
-    title: string;
-    description?: string;
-    trigger?: ReactNode;
-    children: ReactNode;
-}
 export function AppDialog({ title, description, trigger, children, ...props }: AppDialogProps) {
     return (
         <Dialog {...props}>

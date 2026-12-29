@@ -9,6 +9,5 @@ export function useCreateLocation() {
         mutationFn: locationsApi.createLocation,
         queryKey: QUERY_KEYS.locations.all,
         successMessage: "location successfully created",
-        errorMessage: "fail to create location",
     });
 }

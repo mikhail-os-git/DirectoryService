@@ -61,7 +61,7 @@ public class CreateDepartmentTests: DirectoryBaseTests
     {
         var location = Location.Create(
             LocationName.Create("тестовая локация").Value,
-            Address.Create("Россия", "Москва", "Улица ленина", "56А", 143350).Value,
+            Address.Create("Россия", "Москва", "Улица ленина", "56А", "143350").Value,
             Timezone.Create("Europe/Moscow").Value).Value;
 
         var result = await ExecuteInDb(context =>

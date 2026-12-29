@@ -16,10 +16,7 @@ import {
 } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
 import { Button } from "@/shared/ui/button";
-import { useCreateLocation } from "../../hooks/use-create-location";
 import { ICreateLocationRequest } from "../../api/types/create-location/create-location-request";
-import { request } from "http";
-import { ICreateLocationResponse } from "../../api/types/create-location/create-location-response";
 
 const reqMessage = "Required field";
 const schema = z.object({

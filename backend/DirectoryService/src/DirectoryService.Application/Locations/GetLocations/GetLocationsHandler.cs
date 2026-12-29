@@ -114,7 +114,7 @@ public class AddressJsonRaw
     public string Country { get; set; } = null!;
 
     [JsonPropertyName("postal_code")]
-    public int PostalCode { get; set; }
+    public string PostalCode { get; set; } = null!;
 
     [JsonPropertyName("house_number")]
     public string HouseNumber { get; set; } = null!;

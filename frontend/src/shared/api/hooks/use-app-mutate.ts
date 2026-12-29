@@ -23,7 +23,7 @@ export function useAppMutate<TRequest, TResponse>({
             return client.invalidateQueries({ queryKey });
         },
         onError: (error, _request, result) =>
-            toast.error(errorMessage ?? error.message, { id: result?.toastId }),
+            toast.error(errorMessage ?? `error: ${error.message}`, { id: result?.toastId }),
         onMutate: () => ({ toastId: toast.loading("loading…") }),
     });
 }

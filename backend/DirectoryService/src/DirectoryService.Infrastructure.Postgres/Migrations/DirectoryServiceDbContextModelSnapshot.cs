@@ -325,7 +325,8 @@ namespace DirectoryService.Infrastructure.Migrations
                                 .IsRequired()
                                 .HasJsonPropertyName("house_number");
 
-                            b1.Property<int>("PostalCode")
+                            b1.Property<string>("PostalCode")
+                                .IsRequired()
                                 .HasJsonPropertyName("postal_code");
 
                             b1.Property<string>("Street")

@@ -1,5 +1,4 @@
 import { Button } from "@/shared/ui/button";
-import { Badge } from "@/shared/ui/badge";
 import { Plus } from "lucide-react";
 import { EntitiesPageHeader } from "@/shared/components/entities-page-header/entities-page-header";
 import { AppDialog } from "@/shared/components/app/app-dialog/app-dialog";

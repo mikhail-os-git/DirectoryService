@@ -74,7 +74,7 @@ public class RandomDataSeeder: IDataSeeder
 
             locations.Add(Location.Create(
                 LocationName.Convert($"{city} Office {i}"),
-                Address.Convert(country, city, Streets[random.Next(Streets.Length)], i.ToString(), random.Next(10000, 99999)),
+                Address.Convert(country, city, Streets[random.Next(Streets.Length)], i.ToString(), random.Next(10000, 99999).ToString()),
                 Timezone.Convert(timezone),
                 Guid.NewGuid()).Value);
         }
